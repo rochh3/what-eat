@@ -1,0 +1,134 @@
+{
+ "tortilla": {
+  "author": "Kent Wang",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg",
+  "file": "Tortilla_de_patata_-_San_Sebastián.jpg"
+ },
+ "croquetas": {
+  "author": "Jonathan Pincas from Leon, Spain",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Croquetas_Caseras_(7068664101).jpg",
+  "file": "Croquetas_Caseras_(7068664101).jpg"
+ },
+ "gazpacho": {
+  "author": "Haydn Blackey",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gazpacho_Malague%C3%B1o_con_su_%E2%80%9Cpica%C3%ADto%E2%80%9D_-_Moreno,_Playa_Burriana_(cropped).jpg",
+  "file": "Gazpacho_Malagueño_con_su_“picaíto”_-_Moreno,_Playa_Burriana_(cropped).jpg"
+ },
+ "lentejas": {
+  "author": "Xufanc",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Catalan_lentil_soup.JPG",
+  "file": "Catalan lentil soup.JPG"
+ },
+ "bravas": {
+  "author": "Krista",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Patatas_bravas_madrid.jpg",
+  "file": "Patatas_bravas_madrid.jpg"
+ },
+ "huevos-rotos": {
+  "author": "Tamorlan",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Detalle-Huevos_Rotos.JPG",
+  "file": "Detalle-Huevos_Rotos.JPG"
+ },
+ "carbonara": {
+  "author": "Javier Somoza",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg",
+  "file": "Espaguetis_carbonara.jpg"
+ },
+ "lasana": {
+  "author": "jules / stonesoup",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg",
+  "file": "Lasagne_-_stonesoup.jpg"
+ },
+ "risotto": {
+  "author": "Luca Nebuloni from Milan, Italy",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Risotto_with_speck_and_goat_cheese_(6101067436).jpg",
+  "file": "Risotto_with_speck_and_goat_cheese_(6101067436).jpg"
+ },
+ "poke": {
+  "author": "Aquateamhungerforce",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shoyu_and_onion_poke.jpg",
+  "file": "Shoyu_and_onion_poke.jpg"
+ },
+ "curry-verde": {
+  "author": "Takeaway",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg",
+  "file": "Thai_green_chicken_curry_and_roti.jpg"
+ },
+ "arroz-frito": {
+  "author": "stu_spivack from C &amp; Y Chinese Restaurant in Cleveland's Chinatown, Ohio",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chinese_fried_rice_by_stu_spivack_in_Cleveland,_OH.jpg",
+  "file": "Chinese_fried_rice_by_stu_spivack_in_Cleveland,_OH.jpg"
+ },
+ "gyozas": {
+  "author": "Yeepunchmen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou,_Taiwan_Caotun_dumplings.jpg",
+  "file": "台灣南投草屯水餃Nantou,_Taiwan_Caotun_dumplings.jpg"
+ },
+ "dal": {
+  "author": "Dev Jadiya",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:North_Indian_vegetarian_meal_with_yellow_dal_tadka,_butter_naan,_and_green_chutney_in_a_restaurant_in_Paris,_France.jpg",
+  "file": "North Indian vegetarian meal with yellow dal tadka, butter naan, and green chutney in a restaurant in Paris, France.jpg"
+ },
+ "fajitas": {
+  "author": "Crisco 1492",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chicken_fajita_platter,_Lone_Star_Texas_Grill,_Windsor,_Ontario,_2025-06-14_03.jpg",
+  "file": "Chicken_fajita_platter,_Lone_Star_Texas_Grill,_Windsor,_Ontario,_2025-06-14_03.jpg"
+ },
+ "nachos": {
+  "author": "chee.hong from Kuala Lumpur, Malaysia",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nachos-cheese.jpg",
+  "file": "Nachos-cheese.jpg"
+ },
+ "falafel": {
+  "author": "Popo le Chien",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Falafels_2.jpg",
+  "file": "Falafels_2.jpg"
+ },
+ "gambas": {
+  "author": "Javier Lastras from España/Spain",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gambas_al_ajillo.jpg",
+  "file": "Gambas_al_ajillo.jpg"
+ },
+ "pollo-asado": {
+  "author": "Evan Swigart from Chicago, USA",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Max%27s_Roasted_Chicken_-_Evan_Swigart.jpg",
+  "file": "Max's_Roasted_Chicken_-_Evan_Swigart.jpg"
+ },
+ "arepas": {
+  "author": "Steven Depolo from Grand Rapids, MI, USA",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Arepitas_Food_Macro.jpg",
+  "file": "Arepitas_Food_Macro.jpg"
+ },
+ "ceviche": {
+  "author": "Picanteria karol",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cebiche_de_corvina.JPG",
+  "file": "Cebiche_de_corvina.JPG"
+ },
+ "crema-verduras": {
+  "author": "Wald1siedel",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:K%C3%BCrbissuppe_mit_Kern%C3%B6l.JPG",
+  "file": "Kürbissuppe_mit_Kernöl.JPG"
+ }
+}

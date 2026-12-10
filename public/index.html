@@ -1,254 +1,71 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>what-eat — Decide juntos dónde comer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>what·eat — Decidid juntos dónde comer</title>
+  <meta name="description" content="Crea una sala, invita a tu gente y deslizad restaurantes reales cerca de vosotros. Cuando todos digáis que sí, hay plan.">
+  <meta name="theme-color" content="#0F0D0C" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FBF6EF" media="(prefers-color-scheme: light)">
+  <meta property="og:title" content="what·eat — Decidid juntos dónde comer">
+  <meta property="og:description" content="Swipe en grupo sobre restaurantes reales cercanos. Cuando hay match, hay plan.">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/socket.io/socket.io.min.js" defer></script>
+  <script type="module" src="/js/app.js"></script>
 </head>
-
 <body>
-    <!-- Fase 0: Setup Screen (Creador) -->
-    <div id="setup-screen" class="screen active">
-        <div class="container">
-            <div class="logo-container" style="margin-bottom: 24px;">
-                <div class="logo" style="width: 60px; height: 60px; margin-bottom: 12px;">
-                    <svg viewBox="0 0 100 100" width="100%" height="100%">
-                        <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" />
-                        <path d="M30,50 Q50,30 70,50 T70,70" fill="none" stroke="currentColor" stroke-width="2" />
-                        <circle cx="35" cy="45" r="3" fill="currentColor" />
-                        <circle cx="65" cy="45" r="3" fill="currentColor" />
-                    </svg>
-                </div>
-                <h1 class="brand" style="font-size: 32px;">what-eat</h1>
-                <p class="tagline" style="font-size: 14px;">Configura tu grupo</p>
-            </div>
+  <!-- Sprite de iconos (trazo 2px, estilo lineal) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+      <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9c0 6.1-8 11-8 11z"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+      <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol>
+      <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+      <symbol id="i-navigation" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6.5 6.5l1.4-2.3 4.6 1.8V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    </defs>
+  </svg>
 
-            <div class="input-container">
-                <input type="text" id="creator-name-input" class="input-field" placeholder="Tu nombre" maxlength="20"
-                    autocomplete="off">
+  <div class="backdrop" aria-hidden="true"><span></span><span></span></div>
 
-                <h3 class="setup-subtitle">¿Cuántos sois en el grupo?</h3>
-                <div class="group-size-selector">
-                    <button class="size-btn active" data-size="2">2</button>
-                    <button class="size-btn" data-size="3">3</button>
-                    <button class="size-btn" data-size="4">4</button>
-                    <button class="size-btn" data-size="5">5</button>
-                    <button class="size-btn" data-size="6">6</button>
-                </div>
+  <div class="conn-banner" id="conn-banner" role="status" hidden>
+    <span class="spinner spinner-sm"></span> Reconectando…
+  </div>
 
-                <h3 class="setup-subtitle">Ubicación y Distancia</h3>
-                <div class="location-container" style="display: flex; flex-direction: column; gap: 16px; width: 100%;">
-                    <button id="get-location-btn" class="btn btn-secondary"
-                        style="padding: 12px; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                        <svg viewBox="0 0 24 24" width="20" height="20">
-                            <path fill="currentColor"
-                                d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z" />
-                        </svg>
-                        <span id="location-text">Usar mi ubicación actual</span>
-                    </button>
-
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-size: 14px; font-weight: 500; color: var(--color-text);">Distancia
-                                máxima</span>
-                            <span id="radius-value"
-                                style="font-size: 14px; font-weight: 700; color: var(--color-primary);">2 km</span>
-                        </div>
-                        <input type="range" id="radius-slider" min="1" max="10" value="2" step="1" class="slider"
-                            style="width: 100%;">
-                    </div>
-                </div>
-
-                <h3 class="setup-subtitle">Excluir Categorías <span
-                        style="font-size:12px; font-weight:normal; color:var(--color-text-secondary); display:block; margin-top:4px;">(Tipos
-                        de comida que NO queréis hoy)</span></h3>
-                <div class="tags-selector" id="tags-selector">
-                    <button class="filter-tag" data-tag="#Italiana">Italiana</button>
-                    <button class="filter-tag" data-tag="#Japonesa">Japonesa</button>
-                    <button class="filter-tag" data-tag="#Hamburguesas">Hamburguesas</button>
-                    <button class="filter-tag" data-tag="#Mexicana">Mexicana</button>
-                    <button class="filter-tag" data-tag="#China">China</button>
-                    <button class="filter-tag" data-tag="#Pizza">Pizza</button>
-                    <button class="filter-tag" data-tag="#Vegano">Vegano</button>
-                </div>
-
-                <button id="create-room-btn" class="btn btn-primary" style="margin-top: 24px;">
-                    <span>Crear Sala</span>
-                </button>
-            </div>
-        </div>
+  <main id="app" class="app" aria-live="polite">
+    <div class="boot">
+      <div class="brand-mark brand-mark-lg"></div>
     </div>
+  </main>
 
-    <!-- Fase 1: Pantalla de entrada (Invitados) -->
-    <div id="entry-screen" class="screen">
-        <div class="container">
-            <div class="logo-container">
-                <div class="logo">
-                    <svg viewBox="0 0 100 100" width="80" height="80">
-                        <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" />
-                        <path d="M30,50 Q50,30 70,50 T70,70" fill="none" stroke="currentColor" stroke-width="2" />
-                        <circle cx="35" cy="45" r="3" fill="currentColor" />
-                        <circle cx="65" cy="45" r="3" fill="currentColor" />
-                    </svg>
-                </div>
-                <h1 class="brand">what-eat</h1>
-                <p class="tagline">Decide juntos, come mejor</p>
-            </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
 
-            <div class="input-container">
-                <input type="text" id="name-input" class="input-field" placeholder="Escribe tu nombre" maxlength="20"
-                    autocomplete="off">
-                <button id="join-btn" class="btn btn-primary">
-                    <span>Comenzar</span>
-                    <svg class="btn-icon" viewBox="0 0 24 24" width="20" height="20">
-                        <path fill="currentColor"
-                            d="M12,4L20,12L12,20L10.59,18.59L16.17,13H4V11H16.17L10.59,5.41L12,4Z" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Fase 2: Pantalla de espera -->
-    <div id="waiting-screen" class="screen">
-        <div class="container">
-            <div class="waiting-content">
-                <div class="pulse-container">
-                    <div class="pulse-dot"></div>
-                    <div class="pulse-ring"></div>
-                </div>
-
-                <h2 class="waiting-title">Esperando a tu acompañante</h2>
-                <p class="waiting-subtitle">Comparte este enlace para empezar</p>
-
-                <div class="share-container">
-                    <input type="text" id="share-link" class="input-field share-input" readonly>
-                    <button id="copy-btn" class="btn btn-secondary">
-                        <span id="copy-text">Copiar</span>
-                        <svg class="btn-icon" viewBox="0 0 24 24" width="20" height="20">
-                            <path fill="currentColor"
-                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Fase 3: Cuenta regresiva -->
-    <div id="countdown-screen" class="screen">
-        <div class="container">
-            <div class="countdown-content">
-                <p class="countdown-label">¡Listos!</p>
-                <div class="countdown-number" id="countdown-number">3</div>
-                <p class="countdown-subtitle">Preparando restaurantes...</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Fase 4: Pantalla de juego (swipe) -->
-    <div id="game-screen" class="screen">
-        <div class="game-header">
-            <div class="header-content">
-                <div class="logo-small">
-                    <svg viewBox="0 0 100 100" width="32" height="32">
-                        <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" />
-                        <path d="M30,50 Q50,30 70,50 T70,70" fill="none" stroke="currentColor" stroke-width="2" />
-                    </svg>
-                    <span class="brand-small">what-eat</span>
-                </div>
-                <div class="counter">
-                    <span id="cards-remaining">10</span>
-                    <span class="counter-label">restaurantes</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="game-container">
-            <div id="cards-stack" class="cards-stack"></div>
-
-            <div class="no-cards-message" id="no-cards-message">
-                <div class="empty-icon">⏳</div>
-                <h3 style="font-size:24px;">Esperando al grupo...</h3>
-                <p>Has terminado esta ronda. Espera a que los demás terminen de votar.</p>
-            </div>
-        </div>
-
-        <div class="game-actions">
-            <button class="action-btn dislike-btn" id="dislike-btn">
-                <svg viewBox="0 0 24 24" width="32" height="32">
-                    <path fill="currentColor"
-                        d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
-                </svg>
-                <span>Nope</span>
-            </button>
-
-            <button class="action-btn like-btn" id="like-btn">
-                <svg viewBox="0 0 24 24" width="32" height="32">
-                    <path fill="currentColor"
-                        d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z" />
-                </svg>
-                <span>Me gusta</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- Fase 5: Pantalla de estadísticas -->
-    <div id="stats-screen" class="screen">
-        <div class="match-container" style="padding: 20px;">
-            <h1 class="match-title">Resultados</h1>
-            <p class="match-subtitle" id="stats-subtitle">Así han quedado las votaciones</p>
-
-            <div id="stats-list"
-                style="margin-bottom: 32px; text-align: left; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 400px; margin-left: auto; margin-right: auto;">
-                <!-- Dynamically populated via JS -->
-            </div>
-
-            <div class="match-actions" style="flex-direction: column; max-width: 400px; margin: 0 auto; gap: 12px;">
-                <button id="final-vote-btn" class="btn btn-primary">
-                    Votación Final (Top 5)
-                </button>
-                <button id="more-options-btn" class="btn btn-secondary">
-                    Ver más opciones
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Fase 6: Pantalla de Ganador Final -->
-    <div id="winner-screen" class="screen">
-        <div class="match-container">
-            <div style="font-size: 80px; margin-bottom: 20px; animation: bounce 1s infinite alternate;">🏆</div>
-
-            <h1 class="match-title">¡Tenemos un ganador!</h1>
-            <p class="match-subtitle" id="winner-subtitle">El creador ha elegido el destino final</p>
-
-            <div class="match-card" id="winner-card"></div>
-
-            <div class="match-actions" style="margin-top: 32px;">
-                <button id="new-session-btn" class="btn btn-primary">
-                    Empezar de nuevo
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Overlay de desconexión -->
-    <div id="disconnect-overlay" class="overlay">
-        <div class="overlay-content">
-            <div class="overlay-icon">😔</div>
-            <h2>Tu acompañante se desconectó</h2>
-            <p>Vuelve a la pantalla de inicio para empezar de nuevo</p>
-            <button id="back-home-btn" class="btn btn-primary">Volver al inicio</button>
-        </div>
-    </div>
-
-    <script src="/socket.io/socket.io.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
-    <script src="js/app.js"></script>
+  <noscript>
+    <p class="noscript">what·eat necesita JavaScript para funcionar.</p>
+  </noscript>
 </body>
-
 </html>

@@ -1,0 +1,16 @@
+{
+  "name": "what·eat — Decidid juntos dónde comer",
+  "short_name": "what·eat",
+  "description": "Swipe en grupo sobre restaurantes reales cercanos. Cuando hay match, hay plan.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F0D0C",
+  "theme_color": "#0F0D0C",
+  "icons": [
+    { "src": "/assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
